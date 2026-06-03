@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Private deploy / infra — kept out of the public repo (unauthenticated write
+# endpoint + live page keys must not be published together)
+deploy-fork.sh
+deploy-fork-update.sh
+DEPLOYED_URLS.md
+deployed-urls.tsv
+HANDOFF.md
+
+# Image generation scratch
+gpt_image_test/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

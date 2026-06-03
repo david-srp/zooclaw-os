@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-zc-canvas text-zc-text font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tighter text-zc-text;
+  }
+  ::selection {
+    background: rgba(213, 58, 73, 0.16);
+    color: #16140f;
+  }
+  /* scrollbars — thin, neutral */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d8d7d1 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #d8d7d1;
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #bdbcb6;
+    background-clip: content-box;
+  }
+  /* dark surfaces get an inverted scrollbar */
+  .zc-dark *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Eyebrow / meta — JetBrains Mono, the deck's "engineer ID" */
+  .zc-eyebrow {
+    @apply font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zc-text-3;
+  }
+  /* Editorial red italic serif emphasis word (Anthropic / NYT style) */
+  .zc-emph {
+    @apply font-serif italic text-zc-red;
+    font-weight: 600;
+  }
+  .zc-card {
+    @apply bg-zc-paper border border-zc-line rounded-2xl shadow-card;
+  }
+  .zc-link {
+    @apply text-zc-text-2 transition-colors duration-150;
+  }
+  .zc-link:hover {
+    @apply text-zc-text;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .zc-grid-faint {
+    background-image:
+      linear-gradient(to right, rgba(22, 20, 15, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 20, 15, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .animate-in-fade {
+    animation: zcFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes zcFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
